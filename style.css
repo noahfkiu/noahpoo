@@ -1,0 +1,313 @@
+/* EXOTIC VAULT - PREMIUM STYLE SHEET
+   Concepto: Dark Luxury / Gold Accents
+*/
+
+:root {
+    --gold: #d4af37;
+    --gold-hover: #f1c40f;
+    --dark-bg: #050505;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --text-dim: #a0a0a0;
+    --error: #ff4d4d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--dark-bg);
+    /* Imagen de fondo de alta calidad (un garage de lujo) */
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), 
+                url('https://images.unsplash.com/photo-1562141982-c1a1a4407b3b?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Tipografías Especiales */
+h1, h2, h3, .brand-name {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.gold-text { color: var(--gold); }
+.hidden { display: none !important; }
+
+/* --- 1. PANTALLA DE LOGIN (OVERLAY TOTAL) --- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
+}
+
+.login-card {
+    background: var(--glass);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    padding: 60px 40px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    width: 400px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+    animation: slideUp 1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.logo-container i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    background: rgba(255,255,255,0.05);
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: 0.4s;
+}
+
+.input-group:focus-within {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.1);
+}
+
+.input-group i { color: var(--gold); margin-right: 15px; }
+
+.input-group input {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 100%;
+    outline: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--gold), #b8860b);
+    color: black;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.4s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+}
+
+/* --- 2. HEADER DEL DASHBOARD --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left i { font-size: 1.5rem; margin-right: 10px; color: var(--gold); }
+
+.badge {
+    background: var(--gold);
+    color: #000;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-logout:hover { background: var(--error); color: white; }
+
+/* --- 3. SECCIONES Y CONTENIDORES --- */
+.content-wrapper { padding: 40px 0; }
+
+.section-card {
+    background: var(--glass);
+    margin: 0 5% 40px 5%;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--gold);
+    padding-left: 20px;
+}
+
+/* --- 4. GRID DE AUTOS (CARDS) --- */
+.grid-autos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.card-auto {
+    background: rgba(255,255,255,0.02);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid var(--glass-border);
+    transition: 0.4s ease;
+    text-align: center;
+}
+
+.card-auto:hover {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-10px);
+}
+
+.card-auto h4 { margin-bottom: 10px; font-size: 1.2rem; }
+
+/* --- 5. PANEL ADMIN (FORMULARIOS) --- */
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.form-container {
+    background: rgba(0,0,0,0.2);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.form-container h4 { margin-bottom: 20px; color: var(--gold); font-size: 0.9rem; }
+
+.grid-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.grid-form input, .grid-form select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #333;
+    padding: 12px;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+}
+
+.grid-form input:focus { border-color: var(--gold); }
+
+.btn-add {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.gold-bg { background: var(--gold); color: black; }
+
+/* --- ANIMACIONES --- */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .admin-grid { grid-template-columns: 1fr; }
+    .login-card { width: 90%; }
+}
+/* Contenedor fijo para la imagen */
+.card-img-container {
+    width: 100%;
+    height: 200px; /* Altura fija para que todas sean iguales */
+    overflow: hidden; /* Corta lo que sobresalga */
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: #111; /* Fondo oscuro por si la imagen tarda en cargar */
+    border: 1px solid var(--glass-border);
+}
+
+/* La imagen mágica */
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ESTO ES LO IMPORTANTE: Llena el espacio sin estirarse */
+    object-position: center; /* Centra la parte más importante del auto */
+    transition: transform 0.5s ease;
+}
+
+/* Efecto Zoom al pasar el mouse */
+.card-auto:hover .card-img-container img {
+    transform: scale(1.1);
+}
+.card-img-container {
+    position: relative; /* Para posicionar el badge encima */
+    height: 200px;
+    overflow: hidden;
+}
+
+.stock-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.7);
+    color: var(--gold);
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    font-weight: bold;
+}
+.hidden {
+    display: none !important;
+    visibility: hidden;
+    opacity: 0;
+}

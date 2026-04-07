@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exotic Vault | Exclusive Dealer System</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="overlay">
+        <div class="login-card animate-in">
+            <div class="logo-container">
+                <i class="fas fa-gem gold-text"></i>
+                <h1 class="brand-name">EXOTIC VAULT</h1>
+            </div>
+            <p class="subtitle">SISTEMA DE GESTIÓN DE ALTA GAMA</p>
+            
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="login-email" placeholder="Correo Electrónico" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="login-pass" placeholder="Contraseña" required>
+            </div>
+            
+            <button id="btn-ingresar" class="btn-primary" onclick="handleLogin()">
+                INICIAR SESIÓN <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+        <header class="main-header">
+            <div class="header-left">
+                <i class="fas fa-car-side"></i>
+                <h2>EXOTIC <span class="gold-text">VAULT</span></h2>
+            </div>
+            
+            <nav class="header-nav">
+                <span id="user-display"><i class="fas fa-user-circle"></i> Cargando...</span>
+                <span id="role-badge" class="badge">Usuario</span>
+                <button onclick="logout()" class="btn-logout"><i class="fas fa-power-off"></i></button>
+            </nav>
+        </header>
+
+        <main class="content-wrapper">
+            
+            <section id="inventory-section" class="section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-tags"></i> Stock Disponible</h3>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar marca o modelo..." onkeyup="filtrarAutos(this.value)">
+                    </div>
+                </div>
+                <div id="lista-autos" class="grid-autos">
+                    </div>
+            </section>
+
+            <section id="admin-panel" class="section-card hidden">
+                <div class="section-header">
+                    <h3><i class="fas fa-user-shield"></i> Panel de Control Admin</h3>
+                </div>
+                
+                <div class="admin-grid">
+                    <div class="form-container">
+                        <h4>Añadir Nuevo Vehículo</h4>
+                        <div class="grid-form">
+                            <input type="text" id="new-marca" placeholder="Marca (ej. Pagani)">
+                            <input type="text" id="new-modelo" placeholder="Modelo (ej. Huayra)">
+                            <input type="number" id="new-precio" placeholder="Precio ($ USD)">
+                            <input type="number" id="new-stock" placeholder="Cantidad">
+                            <input type="text" id="new-img" placeholder="URL de la imagen">
+                            <button onclick="agregarAutoDB()" class="btn-add">Registrar Auto</button>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <h4>Crear Nuevo Usuario</h4>
+                        <div class="grid-form">
+                            <input type="text" id="reg-nombre" placeholder="Nombre completo">
+                            <input type="email" id="reg-correo" placeholder="Correo">
+                            <input type="password" id="reg-pass" placeholder="Contraseña">
+                            <select id="reg-rol">
+                                <option value="usuario">Vendedor (Usuario)</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                            <button onclick="crearUsuario()" class="btn-add gold-bg">Dar de Alta</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="notification-toast" class="toast hidden"></div>
+    
+    <audio id="snd-login" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+    <audio id="snd-error" src="https://www.fesliyanstudios.com/play-mp3/5623" preload="auto"></audio>
+    <audio id="snd-success" src="https://www.fesliyanstudios.com/play-mp3/2656" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
